@@ -4,7 +4,7 @@ icon: lucide/calendar-clock
 
 # Shoutrrr
 
-[Shoutrrr](https://github.com/coollabsio/shoutrrr/tree/v1.5.8) is the social scheduling application in the cluster entrypoint. It runs the published `ghcr.io/coollabsio/shoutrrr:1.5.8` image in one container, with SQLite for data, queues, cache, and sessions. No Redis, Temporal, or separate PostgreSQL server is added. TryPost was an unapplied trial and has been removed. Postflare is excluded because the operator does not want metered Cloudflare dependencies.
+[Shoutrrr](https://github.com/coollabsio/shoutrrr/tree/v1.5.9) is the social scheduling application in the cluster entrypoint. It runs the published `ghcr.io/coollabsio/shoutrrr:1.5.9` image in one container, with SQLite for data, queues, cache, and sessions. No Redis, Temporal, or separate PostgreSQL server is added. TryPost was an unapplied trial and has been removed. Postflare is excluded because the operator does not want metered Cloudflare dependencies.
 
 LinkedIn, X, and Instagram are supported by this release; Instagram requires media and supports Reels. YouTube and Substack are not supported. Schedule Shorts separately in YouTube Studio. Provider credentials, permissions, API pricing, callbacks, and media reachability must be checked before relying on publishing; running the application does not grant platform access.
 
@@ -47,7 +47,7 @@ Cloudflare terminates browser TLS and the connector forwards to the cluster-inte
 
 ## Instagram through Meta
 
-Facebook and Instagram share one Meta developer app in Shoutrrr v1.5.8. This deployment maps `facebook_client_id` and `facebook_client_secret` from private Terraform inputs into Vault, then ESO creates `FACEBOOK_CLIENT_ID` and `FACEBOOK_CLIENT_SECRET` in `shoutrrr-app`. No extra container or database is required. Graph API version `v25.0` matches the pinned application's default.
+Facebook and Instagram share one Meta developer app in Shoutrrr v1.5.9. This deployment maps `facebook_client_id` and `facebook_client_secret` from private Terraform inputs into Vault, then ESO creates `FACEBOOK_CLIENT_ID` and `FACEBOOK_CLIENT_SECRET` in `shoutrrr-app`. No extra container or database is required. Graph API version `v25.0` matches the pinned application's default.
 
 ### Prepare the Meta account
 
@@ -61,7 +61,7 @@ facebook_client_id     = "your-meta-app-id"
 facebook_client_secret = "your-meta-app-secret"
 ```
 
-Keep the Meta app limited to your own developer/test accounts initially. Publishing for accounts outside that scope requires the applicable permissions, App Review, and Business Verification. The pinned connector requests Page and Instagram permissions; inspect Meta's consent screen before authorizing access. See [upstream configuration](https://github.com/coollabsio/shoutrrr/blob/v1.5.8/.env.example.prod) for the complete scope list.
+Keep the Meta app limited to your own developer/test accounts initially. Publishing for accounts outside that scope requires the applicable permissions, App Review, and Business Verification. The pinned connector requests Page and Instagram permissions; inspect Meta's consent screen before authorizing access. See [upstream configuration](https://github.com/coollabsio/shoutrrr/blob/v1.5.9/.env.example.prod) for the complete scope list.
 
 ### Apply and connect
 
@@ -85,7 +85,7 @@ Refresh **Accounts → Connect account → Facebook / Instagram**, authorize the
 
 ### Media delivery remains a separate requirement
 
-The v1.5.8 [Instagram connector](https://github.com/coollabsio/shoutrrr/blob/v1.5.8/app/Services/Publishing/Connectors/InstagramConnector.php) publishes by passing `image_url` or `video_url` for Meta to retrieve. The public HTTPS origin lets generated media URLs use `shoutrrr.hyperoot.dev`. Meta must be able to fetch those URLs without an Access login, bot challenge, or other interactive gate. A successful account connection does not prove that a Reel has published.
+The v1.5.9 [Instagram connector](https://github.com/coollabsio/shoutrrr/blob/v1.5.9/app/Services/Publishing/Connectors/InstagramConnector.php) publishes by passing `image_url` or `video_url` for Meta to retrieve. The public HTTPS origin lets generated media URLs use `shoutrrr.hyperoot.dev`. Meta must be able to fetch those URLs without an Access login, bot challenge, or other interactive gate. A successful account connection does not prove that a Reel has published.
 
 Cloudflared exposes this application only; no object-storage service is added. Shoutrrr uses its own account login, with public registration disabled. Its signed media-serving routes must remain reachable to Meta. Verify a media URL and an intentionally scheduled post before relying on unattended publishing. Instagram requires media; text-only posts are not supported.
 
@@ -99,7 +99,7 @@ For Codex desktop and CLI, add the endpoint:
 codex mcp add shoutrrr --url https://shoutrrr.hyperoot.dev/mcp
 ```
 
-Shoutrrr v1.5.8's Content Security Policy permits the HTTP loopback callback `http://localhost:8787`. Codex defaults to `127.0.0.1` with a random port, which the browser blocks after consent. Add the following to your private `~/.codex/config.toml` before login; the callback URL and listener port must agree. Keep Shoutrrr's CSP enabled.
+Shoutrrr v1.5.9's Content Security Policy permits the HTTP loopback callback `http://localhost:8787`. Codex defaults to `127.0.0.1` with a random port, which the browser blocks after consent. Add the following to your private `~/.codex/config.toml` before login; the callback URL and listener port must agree. Keep Shoutrrr's CSP enabled.
 
 ```toml
 [mcp_servers.shoutrrr.oauth]
