@@ -8,7 +8,7 @@ External Secrets Operator (ESO) turns references to Vault values into Kubernetes
 
 | Property | Configuration |
 | --- | --- |
-| Chart | `external-secrets` `0.20.3` |
+| Chart | `external-secrets` `2.15.0` |
 | Deployment owner | Flux secrets group |
 | Operator manifests | `gitops/infrastructure/external-secrets` |
 | Store manifests | `gitops/infrastructure/secret-store` |
