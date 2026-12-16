@@ -10,7 +10,7 @@ Linkding is the owner's private bookmark collection. Flux deploys one instance w
 | --- | --- |
 | Owner | Flux apps group |
 | Activation | Included, independent of Vault |
-| Image | `sissbruecker/linkding:1.45.0` |
+| Image | `sissbruecker/linkding:1.47.0` |
 | Namespace | `linkding` |
 | Browser access | `http://linkding.homelab.internal` |
 | Internal service | `linkding-service:9090` |

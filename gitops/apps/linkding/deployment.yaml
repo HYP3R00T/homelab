@@ -19,7 +19,7 @@ spec:
         fsGroup: 33
       containers:
       - name: linkding
-        image: sissbruecker/linkding:1.45.0
+        image: sissbruecker/linkding:1.47.0
         env:
         - name: LD_CSRF_TRUSTED_ORIGINS
           value: http://linkding.homelab.internal,https://linkding.homelab.internal
