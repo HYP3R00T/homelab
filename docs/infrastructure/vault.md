@@ -9,7 +9,7 @@ Vault holds application and tunnel credential values outside Git. External Secre
 | Property | Configuration |
 | --- | --- |
 | Owner | Flux secrets group |
-| Chart | `vault` `0.34.0` |
+| Chart | `vault` `0.35.0` |
 | Manifests | `gitops/infrastructure/vault` |
 | Browser / workstation CLI | `http://vault.homelab.internal` |
 | In-cluster service | `http://vault.vault.svc.cluster.local:8200` |
