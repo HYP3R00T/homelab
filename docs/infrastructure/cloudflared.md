@@ -8,7 +8,7 @@ Cloudflared publishes only `https://shoutrrr.hyperoot.dev`. The connector establ
 
 The `cloudflared` Flux group depends on `secret-store` and `shoutrrr`. Terraform writes the connector credential to `external-secrets/cloudflared/tunnel`; ESO creates `cloudflared-secret`. The account-level Cloudflare management certificate stays on the workstation and is never mounted in the pod.
 
-The connector requests 100m CPU and 128 MiB memory, with limits of 500m CPU and 256 MiB memory. Its readiness probe uses `/ready` on port 2000 to check its edge connection. The image is pinned to `cloudflare/cloudflared:2026.12.0`. Public TLS terminates at Cloudflare; the private origin Service uses HTTP.
+The connector requests 100m CPU and 128 MiB memory, with limits of 500m CPU and 256 MiB memory. Its readiness probe uses `/ready` on port 2000 to check its edge connection. The image is pinned to `cloudflare/cloudflared:2026.12.2`. Public TLS terminates at Cloudflare; the private origin Service uses HTTP.
 
 ## Setup and recovery
 
