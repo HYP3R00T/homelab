@@ -4,7 +4,7 @@ icon: lucide/layout-dashboard
 
 # Homepage
 
-Homepage is the personal entry point to the homelab: shortcuts to applications and administrative tools, endpoint checks, and current CPU/memory readings. It runs as a single deployment using `ghcr.io/gethomepage/homepage:v2.10.0` in the `homepage` namespace.
+Homepage is the personal entry point to the homelab: shortcuts to applications and administrative tools, endpoint checks, and current CPU/memory readings. It runs as a single deployment using `ghcr.io/gethomepage/homepage:v2.11.0` in the `homepage` namespace.
 
 | Property | Configuration |
 | --- | --- |
@@ -29,7 +29,7 @@ Use the [official Docker workflow](https://gethomepage.dev/installation/docker/)
 docker compose -f dev/homepage/compose.yaml up -d
 ```
 
-Open `http://localhost:3030`. The preview uses the same `v2.10.0` image as K3s and mounts the files in `gitops/apps/homepage/configs` read-only. Edit those source files on the workstation, then refresh Homepage to see changes. If a setting remains cached, use Homepage's refresh control. Editors that replace files atomically can leave individual bind mounts pointing to the previous file; recreate the preview to pick up those edits:
+Open `http://localhost:3030`. The preview uses the same `v2.11.0` image as K3s and mounts the files in `gitops/apps/homepage/configs` read-only. Edit those source files on the workstation, then refresh Homepage to see changes. If a setting remains cached, use Homepage's refresh control. Editors that replace files atomically can leave individual bind mounts pointing to the previous file; recreate the preview to pick up those edits:
 
 ```shell
 docker compose -f dev/homepage/compose.yaml up -d --force-recreate

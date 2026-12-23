@@ -1,7 +1,7 @@
 name: homelab-homepage-preview
 services:
   homepage:
-    image: ghcr.io/gethomepage/homepage:v2.10.0
+    image: ghcr.io/gethomepage/homepage:v2.11.0
     ports:
     - 127.0.0.1:3030:3000
     environment:
